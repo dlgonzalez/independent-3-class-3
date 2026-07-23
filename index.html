@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Independent 3 - Class 3 | Colombo Americano Cali</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+        h1, h2, h3, h4, h5, .font-poppins { font-family: 'Poppins', sans-serif; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Audio Recording Pulse */
+        @keyframes pulse-ring { 0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+        .recording-pulse { animation: pulse-ring 1.5s infinite; background-color: #ef4444 !important; color: white; border-color: #ef4444 !important; }
+        
+        /* Utilities */
+        .grammar-box { background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%); }
+        .speed-run-timer { transition: width 1s linear; }
+        
+        /* Custom Modal */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; }
+        .modal-overlay.active { display: flex; }
+        
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1e293b; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-r from-slate-900 via-indigo-900 to-slate-900 text-white shadow-xl relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 py-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b border-indigo-500/30 pb-6">
+                <div>
+                    <h2 class="text-amber-400 text-base md:text-lg font-bold uppercase tracking-widest flex items-center gap-2">
+                        <span>🏛️</span> Colombo Americano Cali
+                    </h2>
+                    <h1 class="text-4xl md:text-5xl font-poppins font-extrabold mt-2 tracking-tight">Independent 3 <span class="text-indigo-400 font-light">|</span> Class 3</h1>
+                </div>
+                <div class="text-left md:text-right mt-4 md:mt-0 bg-white/10 p-3 rounded-xl backdrop-blur-sm border border-white/10">
+                    <span class="bg-amber-400 text-amber-900 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">Low B2</span>
+                    <p class="text-sm mt-2 text-indigo-200 font-medium flex items-center gap-2">
+                        <span>🌍</span> Unit 1: Lesson 1 (Wrap-up) & Lesson 2
+                    </p>
+                </div>
+            </div>
+            
+            <div class="bg-indigo-800/50 backdrop-blur-md rounded-xl p-5 shadow-lg border-l-4 border-amber-400">
+                <h3 class="font-bold text-lg mb-2 flex items-center gap-2 text-indigo-50"><span>🎯</span> Today's Communicative Objectives:</h3>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm font-medium text-indigo-100">
+                    <li class="flex items-center gap-2"><span class="text-amber-400 text-lg">🎙️</span> Perfect our pronunciation of sentences and paragraphs.</li>
+                    <li class="flex items-center gap-2"><span class="text-amber-400 text-lg">⏳</span> Master the use of perfect tenses in conversation.</li>
+                    <li class="flex items-center gap-2"><span class="text-amber-400 text-lg">🌮</span> Research and present the history of a traditional food.</li>
+                    <li class="flex items-center gap-2"><span class="text-amber-400 text-lg">👀</span> Preview Lesson 2: Local vs. Global businesses.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <nav class="bg-white shadow-md sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex overflow-x-auto space-x-2 py-3 scrollbar-hide">
+                <button onclick="openTab('arcade')" class="tab-btn active px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-indigo-600 text-white transition-all shadow-md">1. Arcade 🎙️</button>
+                <button onclick="openTab('grammar')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">2. Grammar ⏳</button>
+                <button onclick="openTab('speaking')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">3. Speaking 🗣️</button>
+                <button onclick="openTab('preview')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">4. Sneak Peek 👀</button>
+                <button onclick="openTab('wrapup')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">5. Wrap-up 🏁</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
+
+        <!-- TAB 1: PRONUNCIATION ARCADE -->
+        <section id="arcade" class="tab-content active">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8">
+                <h2 class="text-3xl font-poppins font-extrabold text-indigo-700 mb-2">The Pronunciation Arcade 🎮</h2>
+                <p class="text-lg text-slate-600 mb-8">Welcome back! Let's warm up our speaking muscles. Can you beat the AI in all three levels? Speak clearly and naturally!</p>
+
+                <div class="bg-slate-900 rounded-xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+                    <!-- Tech Warning -->
+                    <div id="browser-support-warning" class="hidden bg-red-900/80 border border-red-500 text-red-200 p-4 rounded-lg mb-6 text-sm flex items-start gap-3">
+                        <span class="text-2xl">⚠️</span> 
+                        <div>
+                            <strong>Browser Not Supported.</strong> The Web Speech API works best in Google Chrome on desktop. If you are on a phone or Safari, just practice reading these aloud to your teacher!
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        
+                        <!-- Left Col: The Challenges -->
+                        <div class="flex flex-col h-full">
+                            
+                            <!-- Level Selector -->
+                            <div class="flex gap-2 mb-6 bg-slate-800 p-1.5 rounded-lg overflow-x-auto custom-scrollbar">
+                                <button onclick="setArcadeLevel(1)" id="btn-lvl-1" class="flex-1 py-2 px-4 rounded font-bold transition bg-indigo-600 text-white shadow-md whitespace-nowrap">Level 1: Words</button>
+                                <button onclick="setArcadeLevel(2)" id="btn-lvl-2" class="flex-1 py-2 px-4 rounded font-bold transition text-slate-400 hover:text-slate-200 hover:bg-slate-700 whitespace-nowrap">Level 2: Sentences</button>
+                                <button onclick="setArcadeLevel(3)" id="btn-lvl-3" class="flex-1 py-2 px-4 rounded font-bold transition text-slate-400 hover:text-slate-200 hover:bg-slate-700 whitespace-nowrap">Level 3: Paragraphs</button>
+                            </div>
+
+                            <!-- Target List -->
+                            <div id="arcade-targets" class="space-y-3 flex-grow overflow-y-auto max-h-[350px] pr-2 custom-scrollbar">
+                                <!-- Filled by JS based on level -->
+                            </div>
+                            <p class="text-xs text-slate-400 mt-4 italic text-center">Click a challenge above to select it, then click the microphone to record.</p>
+                        </div>
+
+                        <!-- Right Col: The AI Interface -->
+                        <div class="bg-slate-800/80 rounded-xl border-2 border-slate-700 p-6 flex flex-col items-center justify-center relative">
+                            
+                            <div class="text-center w-full mb-8">
+                                <h3 class="text-amber-400 font-bold mb-1 uppercase tracking-widest text-sm">Target Phrase:</h3>
+                                <div id="current-target-text" class="text-xl md:text-2xl font-medium text-white min-h-[80px] flex items-center justify-center">
+                                    Select a challenge first!
+                                </div>
+                            </div>
+
+                            <button id="record-btn" onclick="toggleArcadeRecording()" class="w-24 h-24 rounded-full bg-slate-700 hover:bg-slate-600 border-4 border-indigo-500 flex items-center justify-center text-4xl transition-all shadow-[0_0_20px_rgba(79,70,229,0.3)] focus:outline-none mb-4 disabled:opacity-50 disabled:cursor-not-allowed">
+                                🎤
+                            </button>
+                            <p id="record-status" class="font-bold text-slate-400 uppercase tracking-wide">Waiting...</p>
+                            
+                            <div class="mt-6 w-full text-center bg-slate-900 rounded-lg p-4 border border-slate-700">
+                                <p class="text-xs text-slate-500 mb-1 uppercase tracking-wider">AI Transcript:</p>
+                                <div id="speech-transcript" class="min-h-[40px] text-indigo-300 italic font-medium">...</div>
+                            </div>
+                            
+                            <!-- Feedback Overlay -->
+                            <div id="arcade-feedback" class="absolute inset-0 bg-slate-900/95 rounded-xl flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm z-10">
+                                <span id="feedback-emoji" class="text-7xl mb-4 transform scale-50 transition-transform duration-500"></span>
+                                <h3 id="feedback-title" class="text-2xl font-black mb-2"></h3>
+                                <p id="feedback-msg" class="text-slate-300 text-center px-6"></p>
+                                <button onclick="closeArcadeFeedback()" class="mt-6 bg-indigo-600 hover:bg-indigo-500 px-6 py-2 rounded-full font-bold text-white transition">Continue</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center p-4 bg-slate-100 rounded-lg italic text-slate-500 border border-slate-200">
+                    "Awesome pronunciation! Now that our mouths are warmed up, let's review those tricky grammar tenses from last class to make sure we've got them down perfectly." 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('grammar')">Go to Grammar</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: GRAMMAR (Imported perfectly from Class 2) -->
+        <section id="grammar" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                
+                <h2 class="text-3xl font-poppins font-bold text-indigo-700 mb-2">Time Traveling with Perfect Tenses ⏳</h2>
+                <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-6 uppercase tracking-wider">Review from Class 1 & 2</div>
+                
+                <!-- THE WHY AND WHEN -->
+                <div class="grammar-box rounded-xl p-6 mb-8 border border-indigo-200 shadow-sm">
+                    <h3 class="text-2xl font-bold text-indigo-900 mb-4">🤔 Why do we need "Perfect" tenses?</h3>
+                    <p class="text-slate-700 mb-4">In English, simple tenses (Past, Present, Future) are like taking a single photograph 📸. But sometimes, we want to talk about a <strong>bridge</strong> between two times. We want to show a video 🎥 of how the past connects to the present, or how an older past connects to a more recent past.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-blue-500">
+                            <h4 class="font-bold text-blue-700 mb-2">1. Connecting Past to Present</h4>
+                            <p class="text-sm text-slate-600 mb-2"><em>Situation:</em> You want to talk about life experiences, or things that started in the past and are STILL true today.</p>
+                            <p class="text-sm font-bold">👉 Present Perfect (Simple / Progressive)</p>
+                            <p class="text-xs text-slate-500 italic mt-2">"Italians <span class="text-blue-600 font-bold">have cooked</span> pasta for years."</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-purple-500">
+                            <h4 class="font-bold text-purple-700 mb-2">2. Connecting Past to... an older Past</h4>
+                            <p class="text-sm text-slate-600 mb-2"><em>Situation:</em> You are telling a story in the past, but you need to mention something that happened <strong>before</strong> the story started.</p>
+                            <p class="text-sm font-bold">👉 Past Perfect (Simple / Progressive)</p>
+                            <p class="text-xs text-slate-500 italic mt-2">"Pasta <span class="text-purple-600 font-bold">had existed</span> before Marco Polo arrived."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- THE HOW (STRUCTURE) -->
+                <h3 class="text-2xl font-poppins font-bold text-slate-800 mb-4">How to build them 🛠️</h3>
+                <div class="space-y-4 mb-10">
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 flex flex-col md:flex-row items-center justify-between">
+                        <div class="mb-2 md:mb-0">
+                            <span class="font-bold text-lg">Present Perfect Simple</span>
+                        </div>
+                        <div class="text-sm font-mono bg-white p-2 rounded shadow-sm border border-slate-100">
+                            Subject + <span class="bg-blue-100 text-blue-800 px-2 rounded">have/has</span> + <span class="bg-green-100 text-green-800 px-2 rounded">Past Participle (V3)</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 flex flex-col md:flex-row items-center justify-between">
+                        <div class="mb-2 md:mb-0">
+                            <span class="font-bold text-lg">Present Perfect Progressive</span>
+                        </div>
+                        <div class="text-sm font-mono bg-white p-2 rounded shadow-sm border border-slate-100">
+                            Subject + <span class="bg-blue-100 text-blue-800 px-2 rounded">have/has</span> + <span class="bg-purple-100 text-purple-800 px-2 rounded">been</span> + <span class="bg-amber-100 text-amber-800 px-2 rounded">Verb-ing</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 flex flex-col md:flex-row items-center justify-between">
+                        <div class="mb-2 md:mb-0">
+                            <span class="font-bold text-lg">Past Perfect Simple</span>
+                        </div>
+                        <div class="text-sm font-mono bg-white p-2 rounded shadow-sm border border-slate-100">
+                            Subject + <span class="bg-blue-100 text-blue-800 px-2 rounded">had</span> + <span class="bg-green-100 text-green-800 px-2 rounded">Past Participle (V3)</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 flex flex-col md:flex-row items-center justify-between">
+                        <div class="mb-2 md:mb-0">
+                            <span class="font-bold text-lg">Past Perfect Progressive</span>
+                        </div>
+                        <div class="text-sm font-mono bg-white p-2 rounded shadow-sm border border-slate-100">
+                            Subject + <span class="bg-blue-100 text-blue-800 px-2 rounded">had</span> + <span class="bg-purple-100 text-purple-800 px-2 rounded">been</span> + <span class="bg-amber-100 text-amber-800 px-2 rounded">Verb-ing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRACTICE TABS -->
+                <h3 class="text-2xl font-poppins font-bold text-slate-800 mb-4">Let's Practice! 🏋️‍♀️</h3>
+                
+                <div class="border-b border-slate-200 mb-4 overflow-x-auto scrollbar-hide">
+                    <div class="flex space-x-4 min-w-max pb-1">
+                        <button onclick="switchGrammarTab('fill')" id="btn-fill" class="py-2 px-4 border-b-2 border-indigo-600 font-bold text-indigo-600 transition">1. Fill in the Blank</button>
+                        <button onclick="switchGrammarTab('scramble')" id="btn-scramble" class="py-2 px-4 border-b-2 border-transparent font-medium text-slate-500 hover:text-indigo-600 transition">2. Sentence Builder</button>
+                        <button onclick="switchGrammarTab('speed')" id="btn-speed" class="py-2 px-4 border-b-2 border-transparent font-medium text-slate-500 hover:text-indigo-600 transition">3. Speed Run Game</button>
+                    </div>
+                </div>
+
+                <!-- Grammar Tab 1: Fill in -->
+                <div id="grammar-fill" class="grammar-content block">
+                    <p class="text-slate-600 mb-4">Complete the sentences with the correct perfect tense based on the context.</p>
+                    <div class="space-y-4" id="fill-blanks-container">
+                        <!-- JS filled -->
+                    </div>
+                    <button onclick="checkFillBlanks()" class="mt-4 bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold shadow hover:bg-indigo-700 transition">Check Answers</button>
+                </div>
+
+                <!-- Grammar Tab 2: Scramble -->
+                <div id="grammar-scramble" class="grammar-content hidden">
+                    <p class="text-slate-600 mb-4">Click the words in the correct order to build the sentence.</p>
+                    <div class="bg-slate-100 p-6 rounded-xl border border-slate-200 shadow-inner">
+                        <p class="text-sm font-bold text-indigo-500 mb-2 uppercase tracking-wider">Round <span id="scramble-round">1</span> of 4</p>
+                        <div id="scramble-target" class="min-h-[60px] bg-white border-2 border-dashed border-indigo-300 rounded-lg p-3 mb-4 flex flex-wrap gap-2 items-center">
+                            <!-- Selected words go here -->
+                        </div>
+                        <div id="scramble-source" class="flex flex-wrap gap-2">
+                            <!-- Word buttons go here -->
+                        </div>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <button onclick="resetScramble()" class="bg-slate-300 text-slate-700 font-bold px-4 py-2 rounded hover:bg-slate-400 transition">Reset</button>
+                            <button onclick="checkScramble()" class="bg-indigo-600 text-white font-bold px-6 py-2 rounded hover:bg-indigo-700 shadow-md transition">Check</button>
+                            <button onclick="nextScramble()" id="scramble-next-btn" class="bg-green-500 text-white font-bold px-4 py-2 rounded hover:bg-green-600 shadow-md hidden transition animate-pulse">Next Sentence ➡️</button>
+                        </div>
+                        <p id="scramble-feedback" class="mt-3 font-bold text-lg h-6"></p>
+                    </div>
+                </div>
+
+                <!-- Grammar Tab 3: Speed Run -->
+                <div id="grammar-speed" class="grammar-content hidden">
+                    <p class="text-slate-600 mb-4">Read the context and choose the right tense before the time runs out!</p>
+                    <div class="bg-slate-900 text-white p-6 md:p-8 rounded-xl text-center relative overflow-hidden shadow-xl">
+                        
+                        <div id="speed-start-screen">
+                            <span class="text-5xl block mb-4">🏁</span>
+                            <h4 class="text-2xl font-bold mb-2 text-amber-400">Grammar Speed Run</h4>
+                            <p class="mb-6 text-slate-300">5 questions. 10 seconds per question. Think fast!</p>
+                            <button onclick="startSpeedRun()" class="bg-indigo-600 text-white font-bold px-8 py-3 rounded-full hover:bg-indigo-500 transform hover:scale-105 transition shadow-[0_0_15px_rgba(79,70,229,0.5)]">START GAME</button>
+                        </div>
+
+                        <div id="speed-game-screen" class="hidden">
+                            <div class="w-full bg-slate-800 h-2 absolute top-0 left-0">
+                                <div id="speed-timer-bar" class="bg-amber-400 h-2 speed-run-timer" style="width: 100%;"></div>
+                            </div>
+                            <p class="text-indigo-400 font-bold text-sm mb-2 mt-4 tracking-widest uppercase">Question <span id="speed-q-num">1</span> / 5</p>
+                            <p id="speed-question-text" class="text-xl md:text-2xl font-bold mb-8 min-h-[80px] flex items-center justify-center"></p>
+                            <div id="speed-options" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Options filled by JS -->
+                            </div>
+                        </div>
+
+                        <div id="speed-end-screen" class="hidden">
+                            <span id="speed-end-emoji" class="text-6xl block mb-4">🏆</span>
+                            <h4 class="text-3xl font-bold mb-2">Game Over!</h4>
+                            <p class="text-xl mb-6 text-slate-300">Your score: <span id="speed-score" class="font-black text-amber-400 text-2xl"></span> / 5</p>
+                            <button onclick="startSpeedRun()" class="bg-indigo-600 text-white font-bold px-6 py-2 rounded-full hover:bg-indigo-500 transition">Play Again</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center p-4 bg-slate-100 rounded-lg italic text-slate-500 border border-slate-200">
+                    "Great job! Now that your grammar is sharp, it's time to put it to use in real conversation and presentations." 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('speaking')">Go to Speaking</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SPEAKING & PRESENTING (New) -->
+        <section id="speaking" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                
+                <h2 class="text-3xl font-poppins font-bold text-indigo-700 mb-6">Food History & Conversation 🗣️</h2>
+                
+                <!-- Part A: Perfect Conversation -->
+                <div class="mb-10 bg-indigo-50 rounded-xl p-6 border border-indigo-100">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🎰</span>
+                        <h3 class="text-xl font-bold text-indigo-900">Part A: The "Perfect" Conversation</h3>
+                    </div>
+                    <p class="text-slate-700 mb-6">Let's talk! These questions are designed to make you use the perfect tenses naturally. Click the button to get a question for your group.</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="bg-white border-2 border-indigo-200 w-full rounded-xl p-6 shadow-inner min-h-[120px] flex items-center justify-center text-center">
+                            <p id="perfect-q-text" class="text-xl font-medium text-indigo-900">Ready? Click "Spin"!</p>
+                        </div>
+                        <button onclick="generatePerfectQuestion()" class="bg-indigo-600 text-white font-bold px-8 py-4 rounded-xl hover:bg-indigo-700 shadow-md transform hover:-translate-y-1 transition whitespace-nowrap text-lg w-full md:w-auto">Spin! 🎲</button>
+                    </div>
+                </div>
+
+                <!-- Part B: Food History Pitch -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🌮</span>
+                        <h3 class="text-2xl font-bold text-slate-800">Part B: Food History Quick Pitch!</h3>
+                    </div>
+                    <p class="text-slate-600 mb-6">We read about pasta's surprising history. Now it's your turn. You have <strong>5 minutes</strong> to research the history of a famous traditional food and prepare a 1-minute "pitch" to present to the class.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <!-- Step 1 -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h4 class="font-bold text-indigo-600 mb-2 border-b border-slate-200 pb-2">1. Pick a Food</h4>
+                            <ul class="space-y-1 text-sm text-slate-700 list-disc list-inside">
+                                <li>Arepas</li>
+                                <li>Sushi</li>
+                                <li>Croissants</li>
+                                <li>Tacos al Pastor</li>
+                                <li>Pizza</li>
+                                <li><em>Or choose your own!</em></li>
+                            </ul>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h4 class="font-bold text-amber-600 mb-2 border-b border-slate-200 pb-2">2. Research (5 mins)</h4>
+                            <p class="text-sm text-slate-700">Open a new tab and find:</p>
+                            <ul class="space-y-1 text-sm text-slate-700 list-disc list-inside mt-2">
+                                <li>Where did it actually start?</li>
+                                <li>Who created it?</li>
+                                <li>How has it changed globally?</li>
+                            </ul>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h4 class="font-bold text-green-600 mb-2 border-b border-slate-200 pb-2">3. Present!</h4>
+                            <p class="text-sm text-slate-700">Use the structure below to organize your speech. Don't read—just talk to us!</p>
+                        </div>
+                    </div>
+
+                    <!-- Scaffolding Box -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-slate-900 text-white rounded-xl p-6 shadow-lg border-l-8 border-indigo-500">
+                            <h4 class="text-lg font-bold text-amber-400 mb-4">🎤 Structure & Sentence Helpers</h4>
+                            <div class="space-y-4">
+                                <div class="bg-slate-800 p-4 rounded border border-slate-700">
+                                    <span class="text-indigo-400 font-bold uppercase text-xs tracking-wider block mb-1">Introduction</span>
+                                    <p class="text-sm">"I decided to research the history of..." <br> "You might think it comes from [Country], but actually..." <br> "A surprising fact about this food is..."</p>
+                                </div>
+                                <div class="bg-slate-800 p-4 rounded border border-slate-700">
+                                    <span class="text-indigo-400 font-bold uppercase text-xs tracking-wider block mb-1">The Past (Use Past Perfect)</span>
+                                    <p class="text-sm">"Before it became famous, people <strong>had been making</strong> it in..." <br> "It <strong>had existed</strong> for centuries before [Country] discovered it." <br> "Originally, it <strong>had been created</strong> for..."</p>
+                                </div>
+                                <div class="bg-slate-800 p-4 rounded border border-slate-700">
+                                    <span class="text-indigo-400 font-bold uppercase text-xs tracking-wider block mb-1">The Present (Use Present Perfect)</span>
+                                    <p class="text-sm">"Since then, it <strong>has become</strong>..." <br> "Over time, other cultures <strong>have adapted</strong> the recipe by..." <br> "Nowadays, it <strong>has spread</strong> all over the world."</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sample Pitch Box -->
+                        <div class="bg-amber-50 rounded-xl p-6 shadow-lg border-l-8 border-amber-400 flex flex-col justify-center">
+                            <h4 class="text-lg font-bold text-amber-900 mb-4 flex items-center gap-2"><span>📝</span> Sample Pitch: The Hamburger</h4>
+                            <div class="bg-white p-5 rounded border border-amber-200 text-slate-700 text-sm leading-relaxed italic relative">
+                                <span class="text-4xl text-amber-200 absolute -top-2 -left-2 opacity-50">"</span>
+                                I decided to research the history of the hamburger. You might think it comes from the United States, but actually, it originated in Germany. 
+                                <br><br>
+                                Before it became famous globally, people in Hamburg <strong>had been making</strong> a dish called 'Hamburg steak'. By the time it reached America, it <strong>had existed</strong> for years as a simple ground meat patty. 
+                                <br><br>
+                                Since then, it <strong>has become</strong> an iconic fast-food item worldwide, and many other cultures <strong>have adapted</strong> the recipe by adding local ingredients.
+                                <span class="text-4xl text-amber-200 absolute -bottom-6 -right-2 opacity-50">"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center p-4 bg-slate-100 rounded-lg italic text-slate-500 border border-slate-200">
+                    "Amazing presentations! To finish off today, let's take a quick look at what we are doing next class." 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('preview')">Go to Sneak Peek</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: SNEAK PEEK (Lesson 2 Transition) -->
+        <section id="preview" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <h2 class="text-3xl font-poppins font-bold text-indigo-700 mb-2">Looking Ahead: Lesson 2 👀</h2>
+                <p class="text-lg text-slate-600 mb-8">We've talked a lot about the history of trade and origins. In our next lesson, we are going to look at modern business: Local vs. Global.</p>
+
+                <!-- Would You Rather -->
+                <div class="mb-10">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Mini-Debate: Would You Rather?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <div class="bg-amber-50 p-6 rounded-xl border-2 border-amber-200 text-center flex flex-col justify-center transition hover:shadow-md">
+                            <span class="text-5xl mb-4">🛒</span>
+                            <p class="font-bold text-amber-900 text-lg mb-4">Would you rather do all your grocery shopping at a small, local farmer's market?</p>
+                            <button class="mt-auto bg-white border border-amber-300 text-amber-800 font-bold py-2 rounded-lg hover:bg-amber-100">I choose Local!</button>
+                        </div>
+                        
+                        <div class="flex items-center justify-center md:hidden">
+                            <span class="bg-slate-200 text-slate-500 font-black rounded-full p-2">OR</span>
+                        </div>
+
+                        <div class="bg-blue-50 p-6 rounded-xl border-2 border-blue-200 text-center flex flex-col justify-center transition hover:shadow-md">
+                            <span class="text-5xl mb-4">🏬</span>
+                            <p class="font-bold text-blue-900 text-lg mb-4">Would you rather do all your grocery shopping at a massive global supermarket (like PriceSmart/Costco)?</p>
+                            <button class="mt-auto bg-white border border-blue-300 text-blue-800 font-bold py-2 rounded-lg hover:bg-blue-100">I choose Global!</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phrasal Verb Teaser Game -->
+                <div class="mb-10 bg-slate-50 p-6 md:p-8 rounded-xl border border-slate-200 shadow-inner">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🧩</span>
+                        <h3 class="text-xl font-bold text-slate-800">Business Phrasal Verbs: Hover to Reveal</h3>
+                    </div>
+                    <p class="text-slate-600 mb-6">Next class we will use these common business verbs. Can you guess what they mean before you hover over them with your mouse (or tap on mobile)?</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Verb 1 -->
+                        <div class="group relative h-24 cursor-pointer">
+                            <div class="absolute inset-0 bg-white border-2 border-indigo-200 rounded-xl shadow-sm flex items-center justify-center transition-all duration-300 group-hover:opacity-0">
+                                <span class="text-xl font-bold text-indigo-700">Set up</span>
+                            </div>
+                            <div class="absolute inset-0 bg-indigo-600 rounded-xl shadow-md flex items-center justify-center p-4 opacity-0 transition-all duration-300 group-hover:opacity-100 transform scale-95 group-hover:scale-100">
+                                <span class="text-white font-medium text-center">To start or create a business. <br> <span class="text-xs italic text-indigo-200">"We set up the company in 2020."</span></span>
+                            </div>
+                        </div>
+                        <!-- Verb 2 -->
+                        <div class="group relative h-24 cursor-pointer">
+                            <div class="absolute inset-0 bg-white border-2 border-indigo-200 rounded-xl shadow-sm flex items-center justify-center transition-all duration-300 group-hover:opacity-0">
+                                <span class="text-xl font-bold text-indigo-700">Close down</span>
+                            </div>
+                            <div class="absolute inset-0 bg-indigo-600 rounded-xl shadow-md flex items-center justify-center p-4 opacity-0 transition-all duration-300 group-hover:opacity-100 transform scale-95 group-hover:scale-100">
+                                <span class="text-white font-medium text-center">To stop operating permanently. <br> <span class="text-xs italic text-indigo-200">"The store closed down last year."</span></span>
+                            </div>
+                        </div>
+                        <!-- Verb 3 -->
+                        <div class="group relative h-24 cursor-pointer">
+                            <div class="absolute inset-0 bg-white border-2 border-indigo-200 rounded-xl shadow-sm flex items-center justify-center transition-all duration-300 group-hover:opacity-0">
+                                <span class="text-xl font-bold text-indigo-700">Take over</span>
+                            </div>
+                            <div class="absolute inset-0 bg-indigo-600 rounded-xl shadow-md flex items-center justify-center p-4 opacity-0 transition-all duration-300 group-hover:opacity-100 transform scale-95 group-hover:scale-100">
+                                <span class="text-white font-medium text-center">To take control of a company. <br> <span class="text-xs italic text-indigo-200">"A larger brand took over."</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Business Brainstorm -->
+                <div class="mb-10">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Local vs. Global Brainstorm 🌍</h3>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                            <h4 class="font-bold text-green-700 mb-2 border-b border-green-200 pb-2">Local Businesses</h4>
+                            <p class="text-sm text-slate-500 mb-3">Name 3 local businesses in your city.</p>
+                            <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                <li>1. __________________</li>
+                                <li>2. __________________</li>
+                                <li>3. __________________</li>
+                            </ul>
+                        </div>
+                        <div class="flex-1 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                            <h4 class="font-bold text-blue-700 mb-2 border-b border-blue-200 pb-2">Global Brands</h4>
+                            <p class="text-sm text-slate-500 mb-3">Name 3 global brands you buy from.</p>
+                            <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                <li>1. __________________</li>
+                                <li>2. __________________</li>
+                                <li>3. __________________</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teaser Box -->
+                <div class="bg-indigo-900 text-white rounded-xl p-6 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 text-9xl opacity-10">📈</div>
+                    <h3 class="text-2xl font-bold text-amber-400 mb-2">Coming Up Next Class...</h3>
+                    <ul class="space-y-3 text-indigo-100 font-medium">
+                        <li class="flex items-center gap-3"><span class="bg-indigo-700 p-2 rounded text-sm">⭐</span> Reading and writing product reviews and business reports.</li>
+                        <li class="flex items-center gap-3"><span class="bg-indigo-700 p-2 rounded text-sm">🧩</span> <strong>Phrasal Verbs for Business!</strong> <br> (Start thinking about what <em>"set up"</em>, <em>"close down"</em>, and <em>"take over"</em> mean...)</li>
+                    </ul>
+                </div>
+                
+                <div class="mt-8 text-center p-4 bg-slate-100 rounded-lg italic text-slate-500 border border-slate-200">
+                    "That's all for the main lesson! Let's do a quick wrap-up and you can log off." 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('wrapup')">Go to Wrap-up</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: WRAP-UP -->
+        <section id="wrapup" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 text-center max-w-2xl mx-auto">
+                <span class="text-5xl block mb-4">🏆</span>
+                <h2 class="text-3xl font-poppins font-bold text-indigo-700 mb-4">Class Complete!</h2>
+                <p class="text-lg text-slate-600 mb-8">Excellent work today finishing up Lesson 1. You tackled tough pronunciation, mastered perfect tenses, and delivered great pitches.</p>
+                
+                <div class="bg-indigo-50 border-t-4 border-indigo-500 rounded-b-lg p-6 text-left shadow-sm">
+                    <h3 class="font-bold text-indigo-900 text-lg mb-3">Exit Ticket 🎟️</h3>
+                    <p class="text-slate-700 mb-4">Before you disconnect, open the chat and send a message answering these two things:</p>
+                    <ol class="list-decimal list-inside space-y-3 text-indigo-800 font-medium bg-white p-4 rounded border border-indigo-100">
+                        <li>Write one thing you did perfectly in class today.</li>
+                        <li>Write one phrasal verb you already know in English (any verb!).</li>
+                    </ol>
+                </div>
+                
+                <p class="mt-8 text-slate-500 font-medium">See you next class for Lesson 2! 👋</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-sm mt-auto border-t border-slate-800">
+        <p>Colombo Americano Cali • Independent 3 • Class 3</p>
+    </footer>
+
+    <!-- Custom Alert Modal -->
+    <div id="custom-modal" class="modal-overlay">
+        <div class="bg-white rounded-xl shadow-2xl p-6 max-w-sm w-full mx-4 transform scale-95 transition-transform duration-200">
+            <h3 id="modal-title" class="text-xl font-bold text-indigo-900 mb-2">Message</h3>
+            <p id="modal-text" class="text-slate-600 mb-6">Here is some text.</p>
+            <button onclick="closeModal()" class="w-full bg-indigo-600 text-white font-bold py-2 rounded-lg hover:bg-indigo-700 transition">OK, Got it!</button>
+        </div>
+    </div>
+
+    <script>
+        
+        // --- Utilities ---
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            
+            const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => btn.getAttribute('onclick').includes(tabId));
+            if(activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+                activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showModal(title, text) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-text').innerText = text;
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('active');
+            setTimeout(() => { modal.firstElementChild.classList.replace('scale-95', 'scale-100'); }, 10);
+        }
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.firstElementChild.classList.replace('scale-100', 'scale-95');
+            setTimeout(() => { modal.classList.remove('active'); }, 200);
+        }
+
+        // --- Pronunciation Arcade Logic ---
+        const arcadeData = {
+            1: [ // Words
+                { text: "trade barrier", kws: ["trade", "barrier"] },
+                { text: "locally-sourced", kws: ["locally", "sourced"] },
+                { text: "counterfeit", kws: ["counterfeit"] },
+                { text: "business enterprise", kws: ["business", "enterprise"] },
+                { text: "market share", kws: ["market", "share"] }
+            ],
+            2: [ // Sentences
+                { text: "I have been buying shoes online for years.", kws: ["buying", "shoes", "online", "years"] },
+                { text: "The government hasn't made a decision yet.", kws: ["government", "decision", "yet"] },
+                { text: "They had finished dinner before we arrived.", kws: ["finished", "dinner", "arrived"] },
+                { text: "She has never traveled to another country before.", kws: ["never", "traveled", "country"] }
+            ],
+            3: [ // Paragraphs
+                { text: "Before it became famous globally, people had been making it locally for centuries. Since then, it has become a staple in modern diets everywhere.", kws: ["famous", "globally", "making", "locally", "centuries", "staple", "diets"] },
+                { text: "Because of trade, influences from multiple countries helped pasta become the world-famous food it is today. Why not allow this to happen for all types of products?", kws: ["influences", "multiple", "helped", "pasta", "world", "famous", "happen", "products"] }
+            ]
+        };
+
+        let currentArcadeLevel = 1;
+        let currentChallengeIdx = -1;
+        let arcadeRecognition = null;
+        let isArcadeRecording = false;
+
+        function setArcadeLevel(lvl) {
+            currentArcadeLevel = lvl;
+            currentChallengeIdx = -1;
+            
+            // UI Button styling
+            [1,2,3].forEach(i => {
+                const btn = document.getElementById(`btn-lvl-${i}`);
+                if(i === lvl) {
+                    btn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+                    btn.classList.remove('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-700');
+                } else {
+                    btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                    btn.classList.add('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-700');
+                }
+            });
+
+            // Populate targets
+            const container = document.getElementById('arcade-targets');
+            let html = '';
+            arcadeData[lvl].forEach((item, idx) => {
+                html += `<div onclick="selectArcadeChallenge(${idx})" class="arcade-challenge cursor-pointer p-4 rounded-lg bg-slate-800 border border-slate-700 hover:border-indigo-500 transition text-slate-300 font-medium">
+                    ${lvl === 3 ? 'Paragraph ' + (idx+1) : item.text}
+                </div>`;
+            });
+            container.innerHTML = html;
+            
+            // Reset central UI
+            document.getElementById('current-target-text').innerText = "Select a challenge first!";
+            document.getElementById('speech-transcript').innerText = "...";
+            const recBtn = document.getElementById('record-btn');
+            recBtn.disabled = true;
+            document.getElementById('record-status').innerText = "Waiting...";
+        }
+
+        function selectArcadeChallenge(idx) {
+            currentChallengeIdx = idx;
+            
+            // Highlight selected
+            document.querySelectorAll('.arcade-challenge').forEach((el, i) => {
+                if(i === idx) {
+                    el.classList.add('bg-indigo-900', 'border-indigo-400', 'text-white');
+                    el.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-300');
+                } else {
+                    el.classList.remove('bg-indigo-900', 'border-indigo-400', 'text-white');
+                    el.classList.add('bg-slate-800', 'border-slate-700', 'text-slate-300');
+                }
+            });
+
+            // Update central UI
+            const target = arcadeData[currentArcadeLevel][currentChallengeIdx];
+            document.getElementById('current-target-text').innerText = target.text;
+            document.getElementById('speech-transcript').innerText = "...";
+            const recBtn = document.getElementById('record-btn');
+            
+            if(window.SpeechRecognition || window.webkitSpeechRecognition) {
+                recBtn.disabled = false;
+                document.getElementById('record-status').innerText = "Ready. Click Mic!";
+            } else {
+                document.getElementById('record-status').innerText = "Browser Not Supported";
+            }
+        }
+
+        function initSpeechAPI() {
+            window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (window.SpeechRecognition) {
+                arcadeRecognition = new window.SpeechRecognition();
+                arcadeRecognition.continuous = false;
+                arcadeRecognition.lang = 'en-US';
+                arcadeRecognition.interimResults = true;
+
+                arcadeRecognition.onstart = function() {
+                    isArcadeRecording = true;
+                    document.getElementById('record-btn').classList.add('recording-pulse');
+                    document.getElementById('record-status').innerText = "Listening...";
+                    document.getElementById('speech-transcript').innerText = "...";
+                };
+
+                arcadeRecognition.onresult = function(event) {
+                    let transcript = '';
+                    for (let i = event.resultIndex; i < event.results.length; ++i) {
+                        transcript += event.results[i][0].transcript;
+                    }
+                    document.getElementById('speech-transcript').innerText = transcript;
+                    
+                    if (event.results[0].isFinal && currentChallengeIdx !== -1) {
+                        evaluateArcadeSpeech(transcript.toLowerCase());
+                    }
+                };
+
+                arcadeRecognition.onerror = function(event) {
+                    isArcadeRecording = false;
+                    document.getElementById('record-btn').classList.remove('recording-pulse');
+                    document.getElementById('record-status').innerText = "Error: " + event.error;
+                };
+
+                arcadeRecognition.onend = function() {
+                    isArcadeRecording = false;
+                    document.getElementById('record-btn').classList.remove('recording-pulse');
+                    if (document.getElementById('record-status').innerText === "Listening...") {
+                        document.getElementById('record-status').innerText = "Click to try again";
+                    }
+                };
+            } else {
+                document.getElementById('browser-support-warning').classList.remove('hidden');
+                document.getElementById('record-btn').disabled = true;
+            }
+        }
+
+        function toggleArcadeRecording() {
+            if(!arcadeRecognition || currentChallengeIdx === -1) return;
+            
+            if (isArcadeRecording) {
+                arcadeRecognition.stop();
+            } else {
+                try {
+                    arcadeRecognition.start();
+                } catch(e) {
+                    arcadeRecognition.stop();
+                    setTimeout(() => arcadeRecognition.start(), 100);
+                }
+            }
+        }
+
+        function evaluateArcadeSpeech(transcript) {
+            const target = arcadeData[currentArcadeLevel][currentChallengeIdx];
+            const cleanTranscript = transcript.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"");
+            
+            let matchCount = 0;
+            target.kws.forEach(kw => {
+                // simple inclusion check
+                if(cleanTranscript.includes(kw.toLowerCase())) matchCount++;
+            });
+
+            // Threshold for success (allow slight errors in long paragraphs)
+            const threshold = currentArcadeLevel === 3 ? (target.kws.length - 2) : target.kws.length;
+            
+            const feedbackOverlay = document.getElementById('arcade-feedback');
+            const icon = document.getElementById('feedback-emoji');
+            const title = document.getElementById('feedback-title');
+            const msg = document.getElementById('feedback-msg');
+            
+            feedbackOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                icon.classList.remove('scale-50');
+                icon.classList.add('scale-100', 'bounce');
+            }, 50);
+
+            if(matchCount >= threshold) {
+                icon.innerText = "🌟";
+                title.innerText = "Perfectly Clear!";
+                title.className = "text-3xl font-black mb-2 text-green-400";
+                msg.innerText = "The AI understood you perfectly. Great pronunciation.";
+            } else {
+                icon.innerText = "🤔";
+                title.innerText = "Almost Got It...";
+                title.className = "text-3xl font-black mb-2 text-amber-400";
+                msg.innerText = "The AI missed a few key words. Try speaking a bit slower and enunciate clearly.";
+            }
+        }
+
+        function closeArcadeFeedback() {
+            const feedbackOverlay = document.getElementById('arcade-feedback');
+            const icon = document.getElementById('feedback-emoji');
+            
+            icon.classList.remove('scale-100', 'bounce');
+            icon.classList.add('scale-50');
+            feedbackOverlay.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // --- Grammar Logic ---
+        function switchGrammarTab(tab) {
+            document.querySelectorAll('.grammar-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`grammar-${tab}`).classList.remove('hidden');
+            
+            ['fill', 'scramble', 'speed'].forEach(t => {
+                const btn = document.getElementById(`btn-${t}`);
+                if (t === tab) {
+                    btn.classList.add('border-indigo-600', 'text-indigo-600');
+                    btn.classList.remove('border-transparent', 'text-slate-500');
+                } else {
+                    btn.classList.remove('border-indigo-600', 'text-indigo-600');
+                    btn.classList.add('border-transparent', 'text-slate-500');
+                }
+            });
+        }
+
+        // Fill in blanks
+        const fillQuestions = [
+            { text: "The evidence shows that Italians [eat] pasta for 20 years before Marco Polo returned.", a: "had been eating", options: ["have eaten", "had been eating", "have been eating"] },
+            { text: "In recent years, many countries [discuss] changes to international trade.", a: "have discussed", options: ["had discussed", "have discussed", "had been discussing"] },
+            { text: "Mexico [export] cacao for making chocolate for hundreds of years.", a: "has been exporting", options: ["had exported", "has been exporting", "have exported"] },
+            { text: "Even though the government [not make] a decision yet, they asked for an answer.", a: "hasn't made", options: ["hadn't made", "hasn't made", "hadn't been making"] },
+            { text: "I [always like] learning about new perspectives.", a: "have always liked", options: ["had always liked", "have always liked", "has always liked"] }
+        ];
+
+        function initFillBlanks() {
+            const container = document.getElementById('fill-blanks-container');
+            let html = '';
+            fillQuestions.forEach((q, i) => {
+                let textParts = q.text.split(/\[.*?\]/);
+                let selectHtml = `<select id="fill-q${i}" class="mx-2 p-1 border border-slate-300 rounded text-indigo-700 font-bold bg-indigo-50 outline-none focus:ring-2 focus:ring-indigo-400"><option value="">--select--</option>`;
+                q.options.forEach(opt => { selectHtml += `<option value="${opt}">${opt}</option>`; });
+                selectHtml += `</select>`;
+                html += `<div class="p-3 bg-slate-50 rounded border border-slate-200">
+                    <span class="text-slate-700">${i+1}. ${textParts[0]}${selectHtml}${textParts[1]}</span>
+                    <span id="fill-icon-${i}" class="ml-2 font-bold"></span>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function checkFillBlanks() {
+            fillQuestions.forEach((q, i) => {
+                const val = document.getElementById(`fill-q${i}`).value;
+                const icon = document.getElementById(`fill-icon-${i}`);
+                if (val === q.a) { icon.innerHTML = "✅"; icon.className = "ml-2 font-bold text-green-500 text-lg"; }
+                else if (val === "") { icon.innerHTML = ""; }
+                else { icon.innerHTML = "❌"; icon.className = "ml-2 font-bold text-red-500 text-lg"; }
+            });
+        }
+
+        // Scramble
+        const scrambleSentences = [
+            "I have been buying shoes online for years",
+            "They had finished dinner before we arrived",
+            "She has never traveled to another country before",
+            "We had been waiting for an hour when it arrived"
+        ];
+        let currentScrambleIdx = 0;
+        let selectedWords = [];
+        let sourceWords = [];
+
+        function initScramble() {
+            document.getElementById('scramble-round').innerText = currentScrambleIdx + 1;
+            selectedWords = [];
+            sourceWords = scrambleSentences[currentScrambleIdx].split(' ').sort(() => Math.random() - 0.5);
+            renderScramble();
+            document.getElementById('scramble-feedback').innerText = "";
+            document.getElementById('scramble-next-btn').classList.add('hidden');
+        }
+
+        function renderScramble() {
+            const targetDiv = document.getElementById('scramble-target');
+            const sourceDiv = document.getElementById('scramble-source');
+            
+            targetDiv.innerHTML = selectedWords.map((w, i) => `<span onclick="returnWord(${i})" class="bg-indigo-100 text-indigo-800 px-3 py-1.5 rounded cursor-pointer hover:bg-indigo-200 transition font-medium shadow-sm">${w}</span>`).join('');
+            sourceDiv.innerHTML = sourceWords.map((w, i) => `<span onclick="selectWord(${i})" class="bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded cursor-pointer hover:bg-slate-100 shadow-sm transition font-medium">${w}</span>`).join('');
+        }
+
+        function selectWord(idx) {
+            selectedWords.push(sourceWords[idx]);
+            sourceWords.splice(idx, 1);
+            renderScramble();
+        }
+
+        function returnWord(idx) {
+            sourceWords.push(selectedWords[idx]);
+            selectedWords.splice(idx, 1);
+            renderScramble();
+        }
+
+        function resetScramble() { initScramble(); }
+
+        function checkScramble() {
+            const currentStr = selectedWords.join(' ');
+            const targetStr = scrambleSentences[currentScrambleIdx];
+            const feedback = document.getElementById('scramble-feedback');
+            
+            if (currentStr === targetStr) {
+                feedback.innerText = "Correct! 🎉";
+                feedback.className = "mt-3 font-bold text-green-600 text-lg h-6";
+                if(currentScrambleIdx < scrambleSentences.length - 1) {
+                    document.getElementById('scramble-next-btn').classList.remove('hidden');
+                } else {
+                    feedback.innerText = "All sentences completed! 🏆";
+                }
+            } else {
+                feedback.innerText = "Not quite. Try rearranging.";
+                feedback.className = "mt-3 font-bold text-red-500 text-lg h-6";
+            }
+        }
+
+        function nextScramble() {
+            currentScrambleIdx++;
+            initScramble();
+        }
+
+        // Speed Run
+        const speedQs = [
+            { q: "By the time I woke up, my parents ___ (leave) for work.", opts: ["have left", "had left", "had been leaving"], a: 1 },
+            { q: "I ___ (study) English since 2020.", opts: ["have been studying", "had studied", "have study"], a: 0 },
+            { q: "She was tired because she ___ (work) all day.", opts: ["has worked", "had been working", "has been working"], a: 1 },
+            { q: "They ___ (never see) a real panda before they went to China.", opts: ["have never seen", "had never seen", "had never been seeing"], a: 1 },
+            { q: "How long ___ (you / wait) here?", opts: ["have you been waiting", "had you waited", "have you wait"], a: 0 }
+        ];
+        let currentSpeedQ = 0;
+        let speedScore = 0;
+        let speedTimer;
+        
+        function startSpeedRun() {
+            currentSpeedQ = 0; speedScore = 0;
+            document.getElementById('speed-start-screen').classList.add('hidden');
+            document.getElementById('speed-end-screen').classList.add('hidden');
+            document.getElementById('speed-game-screen').classList.remove('hidden');
+            loadSpeedQuestion();
+        }
+
+        function loadSpeedQuestion() {
+            if(currentSpeedQ >= speedQs.length) {
+                endSpeedRun(); return;
+            }
+            
+            document.getElementById('speed-q-num').innerText = currentSpeedQ + 1;
+            document.getElementById('speed-question-text').innerText = speedQs[currentSpeedQ].q;
+            
+            let optsHtml = '';
+            speedQs[currentSpeedQ].opts.forEach((opt, i) => {
+                optsHtml += `<button onclick="answerSpeed(${i})" class="bg-indigo-700 border-2 border-indigo-500 hover:bg-indigo-600 text-white font-medium py-4 rounded-xl transition shadow-md">${opt}</button>`;
+            });
+            document.getElementById('speed-options').innerHTML = optsHtml;
+
+            // Timer
+            const bar = document.getElementById('speed-timer-bar');
+            bar.style.transition = 'none';
+            bar.style.width = '100%';
+            clearTimeout(speedTimer);
+            
+            setTimeout(() => {
+                bar.style.transition = 'width 10s linear';
+                bar.style.width = '0%';
+                speedTimer = setTimeout(() => { answerSpeed(-1); }, 10000); 
+            }, 50);
+        }
+
+        function answerSpeed(ansIdx) {
+            clearTimeout(speedTimer);
+            if (ansIdx === speedQs[currentSpeedQ].a) speedScore++;
+            currentSpeedQ++;
+            loadSpeedQuestion();
+        }
+
+        function endSpeedRun() {
+            document.getElementById('speed-game-screen').classList.add('hidden');
+            document.getElementById('speed-end-screen').classList.remove('hidden');
+            
+            const scoreEl = document.getElementById('speed-score');
+            scoreEl.innerText = speedScore;
+            
+            const emojiEl = document.getElementById('speed-end-emoji');
+            if(speedScore === 5) emojiEl.innerText = "🏆";
+            else if(speedScore >= 3) emojiEl.innerText = "👍";
+            else emojiEl.innerText = "😅";
+        }
+
+        // --- Speaking Tab Logic ---
+        const perfectQuestions = [
+            "What is a brand or product you have been buying since you were a teenager?",
+            "What had you heard about this city before you actually moved/traveled here?",
+            "How long have you been studying English? Has it been difficult?",
+            "Have you ever bought something counterfeit by accident? What happened?",
+            "What is something you had never eaten before you tried it recently?",
+            "Think of a favorite restaurant. How long have they been open in your city?"
+        ];
+
+        function generatePerfectQuestion() {
+            const textEl = document.getElementById('perfect-q-text');
+            textEl.innerHTML = "<span class='animate-pulse'>Spinning... 🎰</span>";
+            
+            // Random spin effect
+            let spins = 0;
+            const spinInterval = setInterval(() => {
+                textEl.innerHTML = perfectQuestions[Math.floor(Math.random() * perfectQuestions.length)];
+                spins++;
+                if(spins > 10) {
+                    clearInterval(spinInterval);
+                    const finalQ = perfectQuestions[Math.floor(Math.random() * perfectQuestions.length)];
+                    textEl.innerHTML = `<span class="font-bold text-indigo-900">"${finalQ}"</span>`;
+                }
+            }, 100);
+        }
+
+        // --- Initialization ---
+        window.onload = () => {
+            initSpeechAPI();
+            setArcadeLevel(1); // Default to level 1
+            initFillBlanks();
+            initScramble();
+        };
+
+    </script>
+</body>
+</html>
